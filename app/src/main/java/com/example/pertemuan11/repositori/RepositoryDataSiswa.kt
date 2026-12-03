@@ -7,10 +7,7 @@ import retrofit2.Response
 interface RepositoryDataSiswa {
 
     suspend fun getDataSiswa(): List<DataSiswa>
-
-    suspend fun postDataSiswa(
-        dataSiswa: DataSiswa
-    ): Response<Void>
+    suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void>
 }
 
 class JaringanRepositoryDataSiswa(
