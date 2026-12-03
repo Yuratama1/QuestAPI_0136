@@ -1,4 +1,4 @@
-package com.example.pertemuan11.ui.screen
+package com.example.pertemuan11.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,19 +27,19 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.example.pertemuan11.modeldata.DataSiswa
-import com.example.pertemuan11.ui.komponen.SiswaTopAppBar
 import com.example.pertemuan11.viewmodel.HomeViewModel
 import com.example.pertemuan11.viewmodel.PenyediaViewModel
 import com.example.pertemuan11.viewmodel.StatusUiSiswa
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(
+fun HalamanHome(
     navigateToItemEntry: () -> Unit,
+    navigateToItemUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(
         factory = PenyediaViewModel.Factory
@@ -72,10 +72,10 @@ fun HomeScreen(
             }
         }
     ) { innerPadding ->
-
         HomeBody(
             statusUiSiswa = statusUiSiswa,
             retryAction = viewModel::loadSiswa,
+            navigateToItemUpdate = navigateToItemUpdate,
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
@@ -87,6 +87,7 @@ fun HomeScreen(
 fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
     retryAction: () -> Unit,
+    navigateToItemUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -99,9 +100,14 @@ fun HomeBody(
             }
 
             is StatusUiSiswa.Success -> {
-                DaftarSiswa(
-                    itemSiswa = statusUiSiswa.siswa
-                )
+                if (statusUiSiswa.siswa.isEmpty()) {
+                    Text("Belum ada data siswa")
+                } else {
+                    DaftarSiswa(
+                        itemSiswa = statusUiSiswa.siswa,
+                        onItemClick = navigateToItemUpdate
+                    )
+                }
             }
 
             is StatusUiSiswa.Error -> {
@@ -111,7 +117,6 @@ fun HomeBody(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text("Gagal memuat data siswa")
-
                     Button(onClick = retryAction) {
                         Text("Coba Lagi")
                     }
@@ -124,6 +129,7 @@ fun HomeBody(
 @Composable
 fun DaftarSiswa(
     itemSiswa: List<DataSiswa>,
+    onItemClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -135,6 +141,9 @@ fun DaftarSiswa(
         ) { siswa ->
             ItemSiswa(
                 siswa = siswa,
+                onItemClick = {
+                    onItemClick(siswa.id)
+                },
                 modifier = Modifier.padding(8.dp)
             )
         }
@@ -144,9 +153,11 @@ fun DaftarSiswa(
 @Composable
 fun ItemSiswa(
     siswa: DataSiswa,
+    onItemClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
+        onClick = onItemClick,
         modifier = modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(
             defaultElevation = 2.dp

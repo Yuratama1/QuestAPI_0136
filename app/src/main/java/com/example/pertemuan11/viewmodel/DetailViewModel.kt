@@ -8,7 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.pertemuan11.modeldata.DataSiswa
 import com.example.pertemuan11.repositori.RepositoryDataSiswa
-import com.example.pertemuan11.ui.navigasi.DestinasiDetail
+import com.example.pertemuan11.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
@@ -46,7 +46,8 @@ class DetailViewModel(
             statusUIDetail = StatusUIDetail.Loading
 
             statusUIDetail = try {
-                val dataSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                val dataSiswa =
+                    repositoryDataSiswa.getSatuSiswa(idSiswa)
 
                 StatusUIDetail.Success(dataSiswa)
             } catch (e: IOException) {
@@ -61,7 +62,9 @@ class DetailViewModel(
 
     suspend fun hapusSatuSiswa(): Boolean {
         return try {
-            val response = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+            val response =
+                repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+
             response.isSuccessful
         } catch (e: Exception) {
             false

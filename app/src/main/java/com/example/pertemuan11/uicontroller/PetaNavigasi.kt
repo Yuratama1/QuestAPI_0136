@@ -1,5 +1,4 @@
-
-package com.example.pertemuan11.ui.navigasi
+package com.example.pertemuan11.uicontroller
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -9,14 +8,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.pertemuan11.ui.navigasi.DestinasiDetail
-import com.example.pertemuan11.ui.navigasi.DestinasiEdit
-import com.example.pertemuan11.ui.navigasi.DestinasiEntry
-import com.example.pertemuan11.ui.navigasi.DestinasiHome
-import com.example.pertemuan11.ui.screen.DetailSiswaScreen
-import com.example.pertemuan11.ui.screen.EditSiswaScreen
-import com.example.pertemuan11.ui.screen.EntrySiswaScreen
-import com.example.pertemuan11.ui.screen.HomeScreen
+import com.example.pertemuan11.uicontroller.route.DestinasiDetail
+import com.example.pertemuan11.uicontroller.route.DestinasiEdit
+import com.example.pertemuan11.uicontroller.route.DestinasiEntry
+import com.example.pertemuan11.uicontroller.route.DestinasiHome
+import com.example.pertemuan11.view.HalamanDetail
+import com.example.pertemuan11.view.HalamanEdit
+import com.example.pertemuan11.view.HalamanEntry
+import com.example.pertemuan11.view.HalamanHome
 
 @Composable
 fun DataSiswaApp(
@@ -40,20 +39,22 @@ fun HostNavigasi(
         modifier = modifier
     ) {
         composable(DestinasiHome.route) {
-            HomeScreen(
+            HalamanHome(
                 navigateToItemEntry = {
                     navController.navigate(DestinasiEntry.route)
                 },
-                navigateToItemUpdate = {
-                    navController.navigate("${DestinasiDetail.route}/$it")
+                navigateToItemUpdate = { id ->
+                    navController.navigate(
+                        "${DestinasiDetail.route}/$id"
+                    )
                 }
             )
         }
 
         composable(DestinasiEntry.route) {
-            EntrySiswaScreen(
+            HalamanEntry(
                 navigateBack = {
-                    navController.navigate(DestinasiHome.route)
+                    navController.popBackStack()
                 }
             )
         }
@@ -66,12 +67,14 @@ fun HostNavigasi(
                 }
             )
         ) {
-            DetailSiswaScreen(
-                navigateToEditItem = {
-                    navController.navigate("${DestinasiEdit.route}/$it")
+            HalamanDetail(
+                navigateToEditItem = { id ->
+                    navController.navigate(
+                        "${DestinasiEdit.route}/$id"
+                    )
                 },
                 navigateBack = {
-                    navController.navigate(DestinasiHome.route)
+                    navController.popBackStack()
                 }
             )
         }
@@ -84,9 +87,9 @@ fun HostNavigasi(
                 }
             )
         ) {
-            EditSiswaScreen(
+            HalamanEdit(
                 navigateBack = {
-                    navController.navigate(DestinasiHome.route)
+                    navController.popBackStack()
                 },
                 onNavigateUp = {
                     navController.navigateUp()

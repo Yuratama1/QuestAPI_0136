@@ -1,4 +1,3 @@
-
 package com.example.pertemuan11.viewmodel
 
 import androidx.compose.runtime.getValue
@@ -8,7 +7,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.pertemuan11.repositori.RepositoryDataSiswa
-import com.example.pertemuan11.ui.navigasi.DestinasiEdit
+import com.example.pertemuan11.uicontroller.route.DestinasiEdit
 import kotlinx.coroutines.launch
 
 class EditViewModel(

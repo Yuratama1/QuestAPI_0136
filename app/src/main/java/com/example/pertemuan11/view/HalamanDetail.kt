@@ -1,4 +1,3 @@
-
 package com.example.pertemuan11.view
 
 import androidx.compose.foundation.layout.Arrangement
@@ -16,16 +15,15 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -33,12 +31,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pertemuan11.R
 import com.example.pertemuan11.modeldata.DataSiswa
-import com.example.pertemuan11.ui.komponen.SiswaTopAppBar
 import com.example.pertemuan11.viewmodel.DetailViewModel
 import com.example.pertemuan11.viewmodel.PenyediaViewModel
 import com.example.pertemuan11.viewmodel.StatusUIDetail
@@ -46,7 +41,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DetailSiswaScreen(
+fun HalamanDetail(
     navigateToEditItem: (Int) -> Unit,
     navigateBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -54,6 +49,8 @@ fun DetailSiswaScreen(
         factory = PenyediaViewModel.Factory
     )
 ) {
+    val coroutineScope = rememberCoroutineScope()
+
     Scaffold(
         topBar = {
             SiswaTopAppBar(
@@ -67,17 +64,10 @@ fun DetailSiswaScreen(
 
             FloatingActionButton(
                 onClick = {
-                    when (uiState) {
-                        is StatusUIDetail.Success ->
-                            navigateToEditItem(uiState.satusiswa.id)
-
-                        else -> {}
+                    if (uiState is StatusUIDetail.Success) {
+                        navigateToEditItem(uiState.siswa.id)
                     }
-                },
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.padding(
-                    dimensionResource(id = R.dimen.padding_large)
-                )
+                }
             ) {
                 Icon(
                     imageVector = Icons.Default.Edit,
@@ -87,15 +77,12 @@ fun DetailSiswaScreen(
         },
         modifier = modifier
     ) { innerPadding ->
-
-        val coroutineScope = rememberCoroutineScope()
-
         BodyDetailDataSiswa(
             statusUIDetail = viewModel.statusUIDetail,
             onDelete = {
                 coroutineScope.launch {
-                    viewModel.hapusSatuSiswa()
-                    navigateBack()
+                    val berhasil = viewModel.hapusSatuSiswa()
+                    if (berhasil) navigateBack()
                 }
             },
             modifier = Modifier
@@ -111,32 +98,32 @@ private fun BodyDetailDataSiswa(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var deleteConfirmationRequired by rememberSaveable {
+        mutableStateOf(false)
+    }
+
     Column(
         modifier = modifier.padding(
-            dimensionResource(id = R.dimen.padding_medium)
+            dimensionResource(R.dimen.padding_medium)
         ),
         verticalArrangement = Arrangement.spacedBy(
-            dimensionResource(id = R.dimen.padding_medium)
+            dimensionResource(R.dimen.padding_medium)
         )
     ) {
-        var deleteConfirmationRequired by rememberSaveable {
-            mutableStateOf(false)
-        }
-
         when (statusUIDetail) {
-            is StatusUIDetail.Success -> DetailDataSiswa(
-                siswa = statusUIDetail.satusiswa,
-                modifier = Modifier.fillMaxWidth()
-            )
+            is StatusUIDetail.Success -> {
+                DetailDataSiswa(
+                    siswa = statusUIDetail.siswa,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
 
-            else -> {}
+            StatusUIDetail.Loading -> Text("Memuat detail siswa...")
+            StatusUIDetail.Error -> Text("Gagal memuat detail siswa")
         }
 
         OutlinedButton(
-            onClick = {
-                deleteConfirmationRequired = true
-            },
-            shape = MaterialTheme.shapes.small,
+            onClick = { deleteConfirmationRequired = true },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(stringResource(R.string.delete))
@@ -150,10 +137,7 @@ private fun BodyDetailDataSiswa(
                 },
                 onDeleteCancel = {
                     deleteConfirmationRequired = false
-                },
-                modifier = Modifier.padding(
-                    dimensionResource(id = R.dimen.padding_medium)
-                )
+                }
             )
         }
     }
@@ -174,42 +158,14 @@ fun DetailDataSiswa(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(
-                    dimensionResource(id = R.dimen.padding_medium)
-                ),
+                .padding(dimensionResource(R.dimen.padding_medium)),
             verticalArrangement = Arrangement.spacedBy(
-                dimensionResource(id = R.dimen.padding_medium)
+                dimensionResource(R.dimen.padding_medium)
             )
         ) {
-            BarisDetailData(
-                labelResID = R.string.nama1,
-                itemDetail = siswa.nama,
-                modifier = Modifier.padding(
-                    horizontal = dimensionResource(
-                        id = R.dimen.padding_medium
-                    )
-                )
-            )
-
-            BarisDetailData(
-                labelResID = R.string.alamat1,
-                itemDetail = siswa.alamat,
-                modifier = Modifier.padding(
-                    horizontal = dimensionResource(
-                        id = R.dimen.padding_medium
-                    )
-                )
-            )
-
-            BarisDetailData(
-                labelResID = R.string.telpon1,
-                itemDetail = siswa.telpon,
-                modifier = Modifier.padding(
-                    horizontal = dimensionResource(
-                        id = R.dimen.padding_medium
-                    )
-                )
-            )
+            BarisDetailData(R.string.nama1, siswa.nama)
+            BarisDetailData(R.string.alamat1, siswa.alamat)
+            BarisDetailData(R.string.telpon1, siswa.telpon)
         }
     }
 }
@@ -217,10 +173,9 @@ fun DetailDataSiswa(
 @Composable
 private fun BarisDetailData(
     labelResID: Int,
-    itemDetail: String,
-    modifier: Modifier = Modifier
+    itemDetail: String
 ) {
-    Row(modifier = modifier) {
+    Row(modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(labelResID))
         Spacer(modifier = Modifier.weight(1f))
         Text(
@@ -233,28 +188,24 @@ private fun BarisDetailData(
 @Composable
 private fun DeleteConfirmationDialog(
     onDeleteConfirm: () -> Unit,
-    onDeleteCancel: () -> Unit,
-    modifier: Modifier = Modifier
+    onDeleteCancel: () -> Unit
 ) {
     AlertDialog(
-        onDismissRequest = {
-            // Dialog ditutup melalui tombol yang tersedia.
-        },
+        onDismissRequest = onDeleteCancel,
         title = {
             Text(stringResource(R.string.attention))
         },
         text = {
             Text(stringResource(R.string.tanya))
         },
-        modifier = modifier,
-        dismissButton = {
-            TextButton(onClick = onDeleteCancel) {
-                Text(stringResource(R.string.no))
-            }
-        },
         confirmButton = {
             TextButton(onClick = onDeleteConfirm) {
                 Text(stringResource(R.string.yes))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDeleteCancel) {
+                Text(stringResource(R.string.no))
             }
         }
     )

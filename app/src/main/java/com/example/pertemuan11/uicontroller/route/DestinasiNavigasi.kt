@@ -1,4 +1,4 @@
-package com.example.pertemuan11.ui.navigasi
+package com.example.pertemuan11.uicontroller.route
 
 interface DestinasiNavigasi {
     val route: String

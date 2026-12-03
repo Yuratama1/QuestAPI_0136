@@ -1,12 +1,12 @@
-package com.example.pertemuan11.ui.screen
+package com.example.pertemuan11.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedTextField
@@ -20,7 +20,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.pertemuan11.ui.komponen.SiswaTopAppBar
 import com.example.pertemuan11.viewmodel.DetailSiswa
 import com.example.pertemuan11.viewmodel.EntryViewModel
 import com.example.pertemuan11.viewmodel.PenyediaViewModel
@@ -28,7 +27,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EntrySiswaScreen(
+fun HalamanEntry(
     navigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: EntryViewModel = viewModel(
@@ -53,7 +52,6 @@ fun EntrySiswaScreen(
             )
         }
     ) { innerPadding ->
-
         EntrySiswaBody(
             detailSiswa = viewModel.uiStateSiswa.detailSiswa,
             isEntryValid = viewModel.uiStateSiswa.isEntryValid,
@@ -112,9 +110,7 @@ fun FormTambahSiswa(
         OutlinedTextField(
             value = detailSiswa.nama,
             onValueChange = {
-                onValueChange(
-                    detailSiswa.copy(nama = it)
-                )
+                onValueChange(detailSiswa.copy(nama = it))
             },
             label = { Text("Nama") },
             modifier = Modifier.fillMaxWidth(),
@@ -124,9 +120,7 @@ fun FormTambahSiswa(
         OutlinedTextField(
             value = detailSiswa.alamat,
             onValueChange = {
-                onValueChange(
-                    detailSiswa.copy(alamat = it)
-                )
+                onValueChange(detailSiswa.copy(alamat = it))
             },
             label = { Text("Alamat") },
             modifier = Modifier.fillMaxWidth(),
@@ -136,9 +130,7 @@ fun FormTambahSiswa(
         OutlinedTextField(
             value = detailSiswa.telpon,
             onValueChange = {
-                onValueChange(
-                    detailSiswa.copy(telpon = it)
-                )
+                onValueChange(detailSiswa.copy(telpon = it))
             },
             label = { Text("Telepon") },
             keyboardOptions = KeyboardOptions(
@@ -147,6 +139,5 @@ fun FormTambahSiswa(
             modifier = Modifier.fillMaxWidth(),
             singleLine = true
         )
-
     }
 }
