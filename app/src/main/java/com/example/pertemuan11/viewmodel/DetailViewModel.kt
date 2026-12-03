@@ -1,5 +1,13 @@
 package com.example.pertemuan11.viewmodel
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.pertemuan11.modeldata.DataSiswa
+import com.example.pertemuan11.repositori.RepositoryDataSiswa
+import kotlinx.coroutines.launch
+
 sealed interface StatusUIDetail {
     data class Success(val satusiswa: DataSiswa) : StatusUIDetail
     object Error : StatusUIDetail
