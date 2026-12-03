@@ -1,10 +1,12 @@
-package com.example.pertemuan11.uicontroller.route
+package com.example.pertemuan11.ui.navigasi
 
-import com.example.pertemuan11.ui.navigasi.DestinasiNavigasi
+object DestinasiEdit : DestinasiNavigasi {
 
-object DestinasiEdit: DestinasiNavigasi {
     override val route = "item_edit"
-    override val titleRes = "Edit Siswa"
+
+    override val titleRes = com.example.pertemuan11.R.string.edit_siswa
+
     const val itemIdArg = "idSiswa"
+
     val routeWithArgs = "$route/{$itemIdArg}"
 }

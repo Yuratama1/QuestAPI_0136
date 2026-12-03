@@ -7,10 +7,11 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.pertemuan11.repositori.AplikasiDataSiswa
 
-fun CreationExtras.aplikasiDataSiswa(): AplikasiDataSiswa =
-    this[
+fun CreationExtras.aplikasiDataSiswa(): AplikasiDataSiswa {
+    return this[
         ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY
     ] as AplikasiDataSiswa
+}
 
 object PenyediaViewModel {
 
@@ -29,10 +30,19 @@ object PenyediaViewModel {
         }
 
         initializer {
-            DetailViewModel( savedStateHandle = this.createSavedStateHandle(),
-            aplikasiDataSiswa().container.repositoryDataSiswa) }
+            DetailViewModel(
+                savedStateHandle = createSavedStateHandle(),
+                repositoryDataSiswa =
+                    aplikasiDataSiswa().container.repositoryDataSiswa
+            )
+        }
 
-        initializer { EditViewModel(this.createSavedStateHandle(),
-            aplikasiDataSiswa().container.repositoryDataSiswa) }
+        initializer {
+            EditViewModel(
+                savedStateHandle = createSavedStateHandle(),
+                repositoryDataSiswa =
+                    aplikasiDataSiswa().container.repositoryDataSiswa
+            )
+        }
     }
 }
