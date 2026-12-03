@@ -1,3 +1,4 @@
+
 package com.example.pertemuan11.viewmodel
 
 import androidx.compose.runtime.getValue
@@ -27,9 +28,6 @@ class EditViewModel(
     var isSaving by mutableStateOf(false)
         private set
 
-    var isSaveSuccess by mutableStateOf(false)
-        private set
-
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
@@ -50,7 +48,8 @@ class EditViewModel(
                     isEntryValid = true
                 )
             } catch (e: Exception) {
-                errorMessage = e.message ?: "Gagal mengambil data siswa"
+                errorMessage =
+                    e.message ?: "Gagal mengambil data siswa"
             } finally {
                 isLoading = false
             }
@@ -88,15 +87,14 @@ class EditViewModel(
                 uiStateSiswa.detailSiswa.toDataSiswa()
             )
 
-            isSaveSuccess = response.isSuccessful
-
             if (!response.isSuccessful) {
                 errorMessage = "Gagal memperbarui data siswa"
             }
 
             response.isSuccessful
         } catch (e: Exception) {
-            errorMessage = e.message ?: "Terjadi kesalahan saat mengedit data"
+            errorMessage =
+                e.message ?: "Terjadi kesalahan saat mengedit data"
             false
         } finally {
             isSaving = false
